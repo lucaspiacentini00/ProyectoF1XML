@@ -23,7 +23,6 @@ public class ParserRSS implements ParserNoticias {
     public List<Noticia> parsear(String xml) throws FeedInvalidoException {
         Document documento = leerDocumento(xml);
 
-
         NodeList items = documento.getElementsByTagName("item");
 
         List<Noticia> noticias = new ArrayList<>();
@@ -34,7 +33,6 @@ public class ParserRSS implements ParserNoticias {
         }
         return noticias;
     }
-
 
     private Document leerDocumento(String xml) throws FeedInvalidoException {
         try {
@@ -52,7 +50,6 @@ public class ParserRSS implements ParserNoticias {
         }
     }
 
-    
     private Noticia convertirItem(Element item) throws FeedInvalidoException {
         String titulo = textoDe(item, "title");
         String descripcion = textoDe(item, "description");
@@ -62,8 +59,6 @@ public class ParserRSS implements ParserNoticias {
         return new Noticia(titulo, descripcion, enlace, fecha);
     }
 
-
-    
     private String textoDe(Element padre, String nombreEtiqueta) {
         NodeList hijos = padre.getElementsByTagName(nombreEtiqueta);
         if (hijos.getLength() == 0) {
@@ -72,7 +67,6 @@ public class ParserRSS implements ParserNoticias {
 
         return hijos.item(0).getTextContent().trim();
     }
-
 
     private ZonedDateTime parsearFecha(String texto) throws FeedInvalidoException {
         try {
