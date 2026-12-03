@@ -44,7 +44,7 @@ public class VentanaPrincipal extends JFrame implements VistaNoticias {
     private Runnable alActualizar = () -> { };
 
     public VentanaPrincipal() {
-        super("Noticias F1 · BBC Sport");
+        super("Feed de Noticias F1 - BBC Sport");
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setSize(860, 640);
         setLocationRelativeTo(null);
@@ -111,11 +111,12 @@ public class VentanaPrincipal extends JFrame implements VistaNoticias {
         cabecera.setBackground(COLOR_ACENTO);
         cabecera.setBorder(BorderFactory.createEmptyBorder(14, 20, 14, 20));
 
-        JLabel titulo = new JLabel("F1 · Últimas noticias");
+        JLabel titulo = new JLabel("Últimas noticias de F1 de la BBC");
         titulo.setFont(new Font("SansSerif", Font.BOLD, 22));
         titulo.setForeground(Color.WHITE);
 
         btnActualizar.setFocusPainted(false);
+        btnActualizar.setToolTipText("Actualizar la lista descargando el feed de nuevo");
 
         cabecera.add(titulo, BorderLayout.WEST);
         cabecera.add(btnActualizar, BorderLayout.EAST);
@@ -170,6 +171,7 @@ public class VentanaPrincipal extends JFrame implements VistaNoticias {
         descripcion.setForeground(COLOR_SECUNDARIO);
 
         JButton btnLeer = new JButton("Leer noticia completa");
+        btnLeer.setToolTipText("Abrir el enlace de la noticia en el navegador");
         btnLeer.setFocusPainted(false);
         btnLeer.addActionListener(e -> abrirEnNavegador(noticia.enlace()));
 
