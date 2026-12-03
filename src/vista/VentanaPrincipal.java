@@ -26,7 +26,8 @@ import javax.swing.JScrollPane;
 import javax.swing.SwingConstants;
 import model.Noticia;
 
-//Hecho por Claude porque no fui capaz de hacer un JFrame que me gustase más que esto sin tardar horas.
+//La base de la interfaz está hecha por Claude y luego mejorada con los conocimientos que aprendimos en Interfaces
+// (porque no fui capaz de hacer un JFrame que me gustase más que esto sin tardar horas)
 public class VentanaPrincipal extends JFrame implements VistaNoticias {
 
     private static final ZoneId ZONA_USUARIO = ZoneId.of("Europe/Madrid");

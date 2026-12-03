@@ -26,7 +26,7 @@ public class CacheEnDisco implements AlmacenCache{
     @Override
     public String leer() throws IOException {
         if (!Files.exists(ficheroCache)) {
-            throw new EmptyCacheException("No hay caché guardada en " + ficheroCache);
+            throw new CacheVaciaException("No hay caché guardada en " + ficheroCache);
         }
         return Files.readString(ficheroCache, StandardCharsets.UTF_8);
     }

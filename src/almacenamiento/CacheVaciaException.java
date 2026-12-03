@@ -10,8 +10,8 @@ import java.io.IOException;
  *
  * @author dam2_alu07@inf.ald
  */
-public class EmptyCacheException extends IOException {
-    public EmptyCacheException(String mensaje) {
+public class CacheVaciaException extends IOException {
+    public CacheVaciaException(String mensaje) {
         super(mensaje);
     }
     

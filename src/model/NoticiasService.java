@@ -1,7 +1,7 @@
 package model;
 
 import almacenamiento.AlmacenCache;
-import almacenamiento.EmptyCacheException;
+import almacenamiento.CacheVaciaException;
 import java.io.IOException;
 import java.util.Comparator;
 import java.util.List;
@@ -48,7 +48,7 @@ public class NoticiasService {
             String xml = cache.leer();
             List<Noticia> noticias = parser.parsear(xml);
             return ResultadoCarga.desdeCache(ordenar(noticias), motivo);
-        } catch (EmptyCacheException e) {
+        } catch (CacheVaciaException e) {
             return ResultadoCarga.sinDatos(motivo + ". Tampoco hay caché guardada.");
         } catch (IOException | FeedInvalidoException e) {
             return ResultadoCarga.sinDatos(motivo + ". La caché guardada no se da leido.");
