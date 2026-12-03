@@ -86,4 +86,4 @@ Añade `cache/` a `.gitignore`.
 
 ## Autor
 
-Proyecto de práctica de clase. Autor: *tu nombre*.
+Proyecto de práctica de clase. Autor: Lucas Vincent José Piacentini.
